@@ -5,6 +5,7 @@ import StyleCard from "@/components/StyleCard";
 import HeroCarousel from "@/components/HeroCarousel";
 import MascotFigure from "@/components/MascotFigure";
 import { IconEstilo, IconFoto, IconKit, IconPintar } from "@/components/StepIcons";
+import TrustBadges from "@/components/TrustBadges";
 
 const STEPS = [
   { n: "1", title: "Elige tu estilo", desc: "Kawaii, realista o caricatura: tú decides el look.", Icon: IconEstilo },
@@ -18,6 +19,9 @@ export default function Home() {
     <>
       {/* HERO carrusel */}
       <HeroCarousel />
+
+      {/* Señales de confianza */}
+      <TrustBadges />
 
       {/* CÓMO FUNCIONA */}
       <section id="como-funciona" className="section">

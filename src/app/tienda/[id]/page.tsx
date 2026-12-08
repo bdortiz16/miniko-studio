@@ -217,6 +217,13 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
             {!designOk && designs.length > 0 && (
               <p className="mt-2 text-xs text-brand">Elige un diseño{design?.customLabel ? " y completa el dato" : ""}.</p>
             )}
+
+            {/* Confianza / pago */}
+            <div className="mt-4 space-y-1.5 rounded-xl border border-line bg-mist/40 p-3 text-xs text-ink/60">
+              <p>🔒 <b className="text-ink">Pago seguro</b> con Wompi · Nequi, PSE, Bancolombia y tarjetas</p>
+              <p>🚚 Envíos a toda Colombia · entrega aprox. 5–8 días hábiles</p>
+              <p>😍 Hecho a mano · apruebas el diseño antes de imprimir</p>
+            </div>
           </div>
         </div>
       </div>
