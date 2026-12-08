@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Wordmark } from "@/components/Header";
@@ -25,6 +26,7 @@ const NAV = [
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // La página de login no lleva el panel (aún no hay sesión).
   if (pathname === "/panel-mk9z3/login") {
@@ -73,21 +75,52 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
       {/* Contenido */}
       <div className="flex min-h-screen flex-1 flex-col">
-        {/* Barra superior (móvil) */}
-        <div className="flex items-center justify-between border-b border-line bg-white px-5 py-3 md:hidden">
-          <Wordmark className="text-lg" />
-          <div className="flex items-center gap-1 text-sm">
-            {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className={`rounded-lg p-2 ${pathname === n.href ? "text-brand" : "text-ink/60"}`}>
-                <n.Icon className="h-5 w-5" />
-              </Link>
-            ))}
-            <button onClick={logout} className="rounded-lg p-2 text-ink/60">
-              ↩
-            </button>
-          </div>
+        {/* Barra superior (móvil) con menú hamburguesa */}
+        <div className="sticky top-0 z-40 flex items-center justify-between border-b border-line bg-white px-5 py-3 pr-16 md:hidden">
+          <Link href="/panel-mk9z3" className="flex items-center gap-2">
+            <Wordmark className="text-lg" />
+            <span className="rounded-full bg-ink px-2 py-0.5 text-[9px] font-bold uppercase text-white">admin</span>
+          </Link>
+          <button
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label="Menú"
+            className="grid h-10 w-10 place-items-center rounded-xl border border-line text-ink"
+          >
+            <span className="text-xl leading-none">{menuOpen ? "✕" : "☰"}</span>
+          </button>
         </div>
-        <main className="flex-1 p-6 sm:p-10">{children}</main>
+
+        {/* Menú desplegable móvil */}
+        {menuOpen && (
+          <div className="border-b border-line bg-white md:hidden">
+            <nav className="grid grid-cols-2 gap-1 p-3">
+              {NAV.map((n) => {
+                const active = pathname === n.href;
+                return (
+                  <Link
+                    key={n.href}
+                    href={n.href}
+                    onClick={() => setMenuOpen(false)}
+                    className={`flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
+                      active ? "bg-ink text-white" : "text-ink/70 hover:bg-mist"
+                    }`}
+                  >
+                    <n.Icon className="h-5 w-5 shrink-0" />
+                    <span className="truncate">{n.label}</span>
+                  </Link>
+                );
+              })}
+              <button
+                onClick={() => { setMenuOpen(false); logout(); }}
+                className="col-span-2 mt-1 rounded-xl border border-line px-3 py-2.5 text-sm font-semibold text-ink/70"
+              >
+                ← Cerrar sesión
+              </button>
+            </nav>
+          </div>
+        )}
+
+        <main className="flex-1 p-5 sm:p-10">{children}</main>
       </div>
 
       {/* Cada pestaña nueva debe iniciar sesión (clave + código) */}
