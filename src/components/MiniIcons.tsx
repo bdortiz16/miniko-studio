@@ -219,6 +219,16 @@ export function MiBag({ className = "", ...p }: P) {
   );
 }
 
+// Ojo (visitas / analíticas).
+export function MiEye({ className = "", ...p }: P) {
+  return (
+    <svg {...base} className={`${cls} ${className}`} {...p}>
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
+
 // Sobre / correo.
 export function MiMail({ className = "", ...p }: P) {
   return (

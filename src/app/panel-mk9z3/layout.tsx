@@ -7,7 +7,7 @@ import { Wordmark } from "@/components/Header";
 import AdminAssistant from "@/components/AdminAssistant";
 import AdminIdle from "@/components/AdminIdle";
 import AdminSessionGate from "@/components/AdminSessionGate";
-import { MiGrid, MiBox, MiPeople, MiChart, MiTag, MiTicket, MiMail, MiGear, MiUser, MiBag, MiPaw } from "@/components/MiniIcons";
+import { MiGrid, MiBox, MiPeople, MiChart, MiTag, MiTicket, MiMail, MiGear, MiUser, MiBag, MiPaw, MiEye } from "@/components/MiniIcons";
 
 const NAV = [
   { href: "/panel-mk9z3", label: "Dashboard", Icon: MiGrid },
@@ -16,6 +16,7 @@ const NAV = [
   { href: "/panel-mk9z3/mascotas", label: "Mascotas NFC", Icon: MiPaw },
   { href: "/panel-mk9z3/clientes", label: "Clientes", Icon: MiPeople },
   { href: "/panel-mk9z3/contabilidad", label: "Contabilidad", Icon: MiChart },
+  { href: "/panel-mk9z3/analiticas", label: "Visitas", Icon: MiEye },
   { href: "/panel-mk9z3/promociones", label: "Promociones", Icon: MiTicket },
   { href: "/panel-mk9z3/correos", label: "Correos", Icon: MiMail },
   { href: "/panel-mk9z3/precios", label: "Precios y envío", Icon: MiTag },
