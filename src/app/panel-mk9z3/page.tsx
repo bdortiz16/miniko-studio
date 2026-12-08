@@ -56,7 +56,7 @@ const MES_LBL = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", 
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState<Stats | null>(null);
-  const [orders, setOrders] = useState<{ created: number; amount: number }[]>([]);
+  const [orders, setOrders] = useState<{ created: number; amount: number; fulfillment?: string; tracking?: string }[]>([]);
   const [period, setPeriod] = useState<Period>("mes");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -79,6 +79,12 @@ export default function AdminDashboard() {
   }, []);
 
   const cur = stats?.currency || "COP";
+
+  // Pendientes accionables (lo primero que un dueño quiere ver).
+  const porProducir = orders.filter((o) => (o.fulfillment || "RECIBIDO") === "RECIBIDO").length;
+  const enProduccion = orders.filter((o) => o.fulfillment === "EN_PRODUCCION").length;
+  const sinGuia = orders.filter((o) => o.fulfillment === "ENVIADO" && !o.tracking).length;
+  const pendientesTotal = porProducir + enProduccion + sinGuia;
 
   // Gráfica filtrable por período (a partir de los pedidos pagados).
   const chart = (() => {
@@ -136,14 +142,32 @@ export default function AdminDashboard() {
 
       {stats?.configured && (
         <>
+          {/* Para hacer hoy — pendientes accionables */}
+          <section className="mt-8">
+            <div className="flex items-center justify-between">
+              <h2 className="font-display text-lg font-bold">Para hacer hoy</h2>
+              <Link href="/panel-mk9z3/pedidos" className="text-sm font-semibold text-brand underline underline-offset-2">Ver pedidos →</Link>
+            </div>
+            {pendientesTotal === 0 ? (
+              <div className="mt-3 rounded-2xl border border-green-200 bg-green-50/50 p-5 text-center text-sm font-semibold text-green-700">
+                ✓ ¡Todo al día! No hay pedidos pendientes.
+              </div>
+            ) : (
+              <div className="mt-3 grid grid-cols-3 gap-3">
+                <Todo href="/panel-mk9z3/pedidos" label="Por producir" value={porProducir} emoji="📥" />
+                <Todo href="/panel-mk9z3/pedidos" label="En producción" value={enProduccion} emoji="🎨" />
+                <Todo href="/panel-mk9z3/pedidos" label="Sin guía" value={sinGuia} emoji="🚚" danger />
+              </div>
+            )}
+          </section>
+
           {/* KPIs */}
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <h2 className="mt-8 font-display text-lg font-bold">Resumen</h2>
+          <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-5">
             <Kpi label="Ingresos totales" value={money(stats.revenue || 0, cur)} Icon={MiMoney} tone="green" />
             <Kpi label="Últimos 30 días" value={money(stats.revenue30 || 0, cur)} Icon={MiChart} tone="blue" />
             <Kpi label="Pedidos" value={String(stats.orders || 0)} Icon={MiBox} tone="brand" />
             <Kpi label="Clientes" value={String(stats.customers || 0)} Icon={MiPeople} tone="amber" />
-          </div>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Kpi label="Ticket promedio" value={money(stats.avgOrder || 0, cur)} Icon={MiReceipt} tone="ink" />
           </div>
 
@@ -247,13 +271,31 @@ const TONES: Record<string, string> = {
 
 function Kpi({ label, value, Icon, tone = "ink" }: { label: string; value: string; Icon: IconType; tone?: string }) {
   return (
-    <div className="rounded-2xl border border-line bg-white p-5 transition hover:shadow-sm">
-      <div className={`grid h-10 w-10 place-items-center rounded-xl ${TONES[tone] || TONES.ink}`}>
-        <Icon className="h-5 w-5" />
+    <div className="rounded-2xl border border-line bg-white p-4">
+      <div className="flex items-center gap-2">
+        <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${TONES[tone] || TONES.ink}`}>
+          <Icon className="h-4 w-4" />
+        </span>
+        <p className="text-[10px] font-semibold uppercase leading-tight tracking-wide text-ink/45">{label}</p>
       </div>
-      <p className="mt-3 font-display text-2xl font-extrabold">{value}</p>
-      <p className="mt-0.5 text-xs font-semibold uppercase tracking-wide text-ink/45">{label}</p>
+      <p className="mt-2 font-display text-xl font-extrabold">{value}</p>
     </div>
+  );
+}
+
+// Tarjeta de pendiente accionable (clic → pedidos).
+function Todo({ href, label, value, emoji, danger }: { href: string; label: string; value: number; emoji: string; danger?: boolean }) {
+  return (
+    <Link
+      href={href}
+      className={`flex flex-col items-center rounded-2xl border bg-white p-4 text-center transition hover:shadow-sm ${
+        value > 0 && danger ? "border-brand/50" : "border-line"
+      }`}
+    >
+      <span className="text-2xl">{emoji}</span>
+      <span className={`mt-1 font-display text-2xl font-extrabold ${value > 0 ? (danger ? "text-brand" : "text-ink") : "text-ink/30"}`}>{value}</span>
+      <span className="text-[11px] font-medium leading-tight text-ink/55">{label}</span>
+    </Link>
   );
 }
 
