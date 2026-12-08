@@ -5,7 +5,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://miniko.com.co";
 
 // Mapa del sitio para Google: páginas públicas + productos de la tienda.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticPaths = ["", "/pedido", "/tienda", "/precios", "/faq", "/mascotas", "/terminos", "/privacidad", "/envios"];
+  const staticPaths = ["", "/pedido", "/tienda", "/figuras-grandes", "/precios", "/faq", "/mascotas", "/terminos", "/privacidad", "/envios"];
   const base: MetadataRoute.Sitemap = staticPaths.map((path) => ({
     url: `${SITE_URL}${path}`,
     changeFrequency: "weekly",

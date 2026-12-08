@@ -33,6 +33,7 @@ export interface Product {
 
 // Categorías sugeridas para la Tienda.
 export const PRODUCT_CATEGORIES = [
+  "Figuras grandes",
   "Llaveros",
   "Hogar",
   "Escritorio",
@@ -61,6 +62,9 @@ const PATH = "config/products.json";
 // Catálogo de ejemplo (se muestra en /tienda mientras no crees tus propios
 // productos). Puedes cargarlos al panel con "Cargar ejemplos" para editarlos.
 export const DEFAULT_PRODUCTS: Product[] = [
+  { id: "demo-figura-grande-30", name: "Figura grande 30 cm", category: "Figuras grandes", description: "Figura XL impresa en 3D y pintada a mano, ~30 cm. Pieza de colección para destacar en casa.", priceCop: 180000, image: "", active: true, emoji: "🗿", accent: "#E9D5FF", createdAt: 0 },
+  { id: "demo-figura-grande-busto", name: "Busto XL personalizado", category: "Figuras grandes", description: "Busto de gran formato hecho desde tu foto. Acabado premium pintado a mano.", priceCop: 150000, image: "", active: true, emoji: "🎭", accent: "#BFDBFE", createdAt: 0 },
+  { id: "demo-figura-grande-pareja", name: "Figura grande en pareja", category: "Figuras grandes", description: "Dos figuras grandes en una base, ideal para aniversarios y regalos especiales.", priceCop: 320000, image: "", active: true, emoji: "💞", accent: "#FBCFE8", createdAt: 0 },
   {
     id: "demo-llavero-nombre", name: "Llavero personalizado", category: "Llaveros", description: "Elige un diseño y personalízalo. Impreso en 3D.", priceCop: 12000, image: "", active: true, emoji: "🔑", accent: "#FDE68A", createdAt: 0,
     designs: [
