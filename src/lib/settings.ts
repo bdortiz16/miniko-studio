@@ -23,7 +23,7 @@ export function defaultSettings(): Settings {
     prices: Object.fromEntries(VARIANTS.map((v) => [v.id, v.priceCop])),
     shippingCop: SHIPPING.flatCop,
     freeFromPeople: SHIPPING.freeFromPeople,
-    whatsapp: "",
+    whatsapp: "3123117621",
     adminEmail: "",
     whatsappIcon: "",
     supportIcon: "",
