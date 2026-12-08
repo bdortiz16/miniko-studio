@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Poppins, Anton } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import LayoutChrome from "@/components/LayoutChrome";
 
@@ -79,6 +80,7 @@ export default function RootLayout({
     <html lang="es" className={`${inter.variable} ${poppins.variable} ${anton.variable}`}>
       <body className="flex min-h-screen flex-col">
         <LayoutChrome>{children}</LayoutChrome>
+        <Analytics />
       </body>
     </html>
   );
